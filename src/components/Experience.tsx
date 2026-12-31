@@ -33,7 +33,7 @@ export function Experience() {
 
                 <div className="orgs is-first">
                     <Reveal as="h3" className="orgs-title">
-                        Founder Experience
+                        Main Experience
                     </Reveal>
                     <ol className="timeline">
                         {experience.map((item) => (

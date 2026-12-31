@@ -36,7 +36,7 @@
   --radius: 18px;
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(21, 35, 26, 0.06), 0 8px 24px -12px rgba(21, 35, 26, 0.18);
-  --header-h: 64px;
+  --header-h: 84px; /* floating pill: 12px offset + 60px bar + breathing room */
   --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
 
   color-scheme: light;
