@@ -198,13 +198,6 @@
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-.header-logo-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--yellow-400);
-  box-shadow: 0 0 0 4px var(--green-700);
-}
 .header-links { display: flex; align-items: center; gap: 4px; }
 .header-links a, .header-mobile a {
   text-decoration: none;

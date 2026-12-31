@@ -98,6 +98,7 @@ export const CERT_CATEGORIES = [
     "Training",
     "Workshop",
     "Webinar",
+    "Seminar",
 ] as const;
 
 export type CertCategory = (typeof CERT_CATEGORIES)[number];
