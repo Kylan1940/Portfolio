@@ -612,7 +612,8 @@
 }
 .skill-card-0 { background: var(--green-100); }
 .skill-card-1 { background: var(--yellow-100); }
-.skill-card-2 { background: var(--sand); }
+.skill-card-2 { background: var(--paper); }
+.skill-card-2 li { background: var(--sand); }
 @media (min-width: 900px) {
   .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

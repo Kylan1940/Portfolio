@@ -74,7 +74,7 @@ export const technicalExperience: RoleItem[] = [
 
 /** Organizational & volunteer roles, newest first. */
 export const organizations: RoleItem[] = [
-  { role: "Copywriter", detail: "Humaniora (Maira JKT48 Fanbase)", period: "2026 – Present" },
+  { role: "Copywriter", detail: "Humainiora (Maira JKT48 Fanbase)", period: "2026 – Present" },
 ];
 
 export const experience = [

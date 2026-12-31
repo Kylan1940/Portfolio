@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { withViewTransition } from "../lib/viewTransition";
 
 type ShowcaseProps = {
@@ -21,6 +21,9 @@ type ShowcaseProps = {
  */
 export function Showcase({ id, title, count, unit, meta, tone, children }: ShowcaseProps) {
     const [open, setOpen] = useState(false);
+    // The launcher only carries a transition name while this card is animating, so the other
+    // card never gets its own transition group (which would be painted on top of the sheet).
+    const [named, setNamed] = useState(false);
     const openRef = useRef(false);
     const launcherRef = useRef<HTMLButtonElement | null>(null);
     const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -30,26 +33,31 @@ export function Showcase({ id, title, count, unit, meta, tone, children }: Showc
         openRef.current = open;
     }, [open]);
 
+    const animate = useCallback((update: () => void) => {
+        flushSync(() => setNamed(true));
+        withViewTransition(update, () => setNamed(false));
+    }, []);
+
     const openSheet = useCallback(() => {
         // One history entry per open sheet, so the phone's Back button closes it instead of leaving the site.
         history.pushState({ overlay: id }, "");
-        withViewTransition(() => setOpen(true));
-    }, [id]);
+        animate(() => setOpen(true));
+    }, [id, animate]);
 
     const closeSheet = useCallback(() => {
         if (history.state?.overlay === id) history.back();
-        else withViewTransition(() => setOpen(false));
-    }, [id]);
+        else animate(() => setOpen(false));
+    }, [id, animate]);
 
     useEffect(() => {
         const onPopState = () => {
             if (openRef.current && history.state?.overlay !== id) {
-                withViewTransition(() => setOpen(false));
+                animate(() => setOpen(false));
             }
         };
         window.addEventListener("popstate", onPopState);
         return () => window.removeEventListener("popstate", onPopState);
-    }, [id]);
+    }, [id, animate]);
 
     useEffect(() => {
         if (!open) return;
@@ -81,7 +89,7 @@ export function Showcase({ id, title, count, unit, meta, tone, children }: Showc
     }, [open]);
 
     // Only one element may carry a given transition name at a time.
-    const cardStyle = open ? undefined : ({ viewTransitionName: `${id}-card` } as CSSProperties);
+    const cardStyle = open || !named ? undefined : ({ viewTransitionName: `${id}-card` } as CSSProperties);
     const sheetStyle = { viewTransitionName: `${id}-card` } as CSSProperties;
 
     return (
