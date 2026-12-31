@@ -4,7 +4,8 @@ import { CERT_CATEGORIES } from "../lib/database.types";
 import { certificatesDriveUrl } from "../lib/data";
 import { useApi } from "../lib/useApi";
 import { Reveal } from "./Reveal";
-import { SectionHeading, StateMessage } from "./SectionLabel";
+import { Showcase } from "./Showcase";
+import { StateMessage } from "./SectionLabel";
 
 type FilterCategory = "All" | CertCategory;
 
@@ -125,10 +126,17 @@ export function Certificates() {
         setSortOrder("newest");
     }
 
+    const providerCount = allProviders.length - 1;
+
     return (
-        <section id="certificates" className="section" aria-labelledby="certificates-title">
-            <div className="container">
-                <SectionHeading id="certificates" index="05" title="Certificates" lead="Courses, trainings and workshops I've completed along the way." />
+        <Showcase
+            id="certificates"
+            title="Certificates"
+            count={loading || error ? null : certificates.length}
+            unit={certificates.length === 1 ? "certificate" : "certificates"}
+            meta={providerCount > 0 ? `from ${providerCount} ${providerCount === 1 ? "provider" : "providers"}` : undefined}
+            tone="yellow"
+        >
 
                 <Reveal className="cert-controls">
                     <div className="cert-fields">
@@ -200,7 +208,7 @@ export function Certificates() {
                                         className="btn btn-text"
                                         onClick={() => {
                                             setExpanded({ signature, count: PAGE_SIZE });
-                                            document.getElementById("certificates")?.scrollIntoView();
+                                            document.getElementById("certificates-sheet")?.scrollTo({ top: 0 });
                                         }}
                                     >
                                         Show less
@@ -225,7 +233,6 @@ export function Certificates() {
                         </button>
                     )}
                 </div>
-            </div>
-        </section>
+        </Showcase>
     );
 }

@@ -47,6 +47,7 @@ export function Header() {
         <header className={`header${visible ? " is-visible" : ""}`} inert={!visible}>
             <div className="header-bar">
                 <a href="#hero" className="header-logo" onClick={() => setMenuOpen(false)}>
+                    <span className="header-logo-dot" aria-hidden="true" />
                     {siteConfig.username}
                 </a>
 

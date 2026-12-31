@@ -6,10 +6,9 @@ export const siteConfig = {
 /** Section navigation, in page order. */
 export const NAV_LINKS = [
     { label: "About", id: "about" },
+    { label: "Work", id: "work" },
     { label: "Experience", id: "experience" },
     { label: "Skills", id: "skills" },
-    { label: "Projects", id: "projects" },
-    { label: "Certificates", id: "certificates" },
     { label: "Contact", id: "contact" },
 ] as const;
 
@@ -19,7 +18,7 @@ export const certificatesDriveUrl =
 export const about = {
   intro: [
     { label: "Name", value: "Valerian Kevin Casendra" },
-    { label: "Education", value: "Bachelor of Informatics Engineering, Universitas Dian Nuswantoro" },
+    { label: "Education", value: "Bachelor of Informatics Engineering (expected 2029), Universitas Dian Nuswantoro" },
     { label: "Location", value: "Semarang, Central Java, Indonesia" }
   ],
   paragraphs: [
@@ -50,17 +49,33 @@ export const about = {
 export const skills = [
   {
     title: "Development",
-    items: ["HTML/CSS", "JavaScript", "TypeScript", "Next.js & React", "Tailwind CSS", "Java"]
+    items: ["HTML/CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Java", "PHP"]
   },
   {
     title: "Tools & Workflow",
-    items: ["Git", "Github", "VS Code", "IntelliJ IDEA", "Langflow", "Supabase"]
+    items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Langflow", "Supabase"]
   },
   {
     title: "Other Skills",
-    items: ["Discord Bot Development", "Community Management", "Team Coordination", "Problem Solving"]
+    items: ["Minecraft Plugin Development", "Discord Bot Development", "Server Administration", "Community Management", "Team Coordination"]
   },
 ]
+
+/** A compact role shown under the main timeline. `detail` (organization, team...) is optional. */
+export type RoleItem = { role: string; detail?: string; period: string };
+
+/** Technical roles, newest first. */
+export const technicalExperience: RoleItem[] = [
+  { role: "Bukkit-fork Plugin Developer", period: "2026 – Present" },
+  { role: "Frontend Developer", period: "2021 – Present" },
+  { role: "Software Developer", period: "2021 – Present" },
+  { role: "PocketMine-MP Plugin Developer", period: "2020 – 2024" },
+];
+
+/** Organizational & volunteer roles, newest first. */
+export const organizations: RoleItem[] = [
+  { role: "Copywriter", detail: "Humaniora (Maira JKT48 Fanbase)", period: "2026 – Present" },
+];
 
 export const experience = [
   {

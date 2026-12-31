@@ -80,9 +80,9 @@ export function Contact() {
     const sending = status === "sending";
 
     return (
-        <section id="contact" className="section section-tint" aria-labelledby="contact-title">
+        <section id="contact" className="section" aria-labelledby="contact-title">
             <div className="container">
-                <SectionHeading id="contact" index="06" title="Contact" lead={contact.intro} />
+                <SectionHeading id="contact" index="04" title="Contact" lead={contact.intro} />
 
                 <div className="contact-grid">
                     <Reveal as="ul" className="contact-methods">

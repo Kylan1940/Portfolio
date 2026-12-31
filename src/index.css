@@ -52,6 +52,7 @@
 }
 
 html {
+  scrollbar-gutter: stable; /* no layout jump when a full-screen sheet locks page scroll */
   touch-action: manipulation;
   scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
@@ -133,3 +134,17 @@ a { color: inherit; }
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
+
+/* Touch feedback: taps should visibly "press", and holding a control must not start text selection */
+a, button, summary, [role="tab"] {
+  -webkit-tap-highlight-color: rgba(27, 122, 61, 0.22);
+}
+button, .chip, .tab, .btn, .method, .cert {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.chip:active, .tab:active, .btn:active, .header-toggle:active {
+  transform: scale(0.96);
+  filter: brightness(0.94);
+}

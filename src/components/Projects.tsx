@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import type { Project, ProjectStatus } from "../lib/database.types";
 import { useApi } from "../lib/useApi";
 import { Reveal } from "./Reveal";
-import { SectionHeading, StateMessage } from "./SectionLabel";
+import { Showcase } from "./Showcase";
+import { StateMessage } from "./SectionLabel";
 
 const STATUS_ORDER: ProjectStatus[] = ["Live", "In Progress", "Planned", "Archived"];
 
@@ -76,15 +77,20 @@ export function Projects() {
     // API order (sort_order, then newest) is preserved; the filter only narrows it.
     const visible = useMemo(() => (status === "All" ? projects : projects.filter((p) => p.status === status)), [projects, status]);
 
+    const liveMeta = filters
+        .filter((f) => f.status === "Live" || f.status === "In Progress")
+        .map((f) => `${f.count} ${f.status}`)
+        .join(" · ");
+
     return (
-        <section id="projects" className="section section-tint" aria-labelledby="projects-title">
-            <div className="container">
-                <SectionHeading
-                    id="projects"
-                    index="04"
-                    title="Projects"
-                    lead="A mix of things I've shipped, maintained, or am still actively building. This list keeps growing as I build more."
-                />
+        <Showcase
+            id="projects"
+            title="Projects"
+            count={loading || error ? null : projects.length}
+            unit={projects.length === 1 ? "project" : "projects"}
+            meta={liveMeta || undefined}
+            tone="yellow"
+        >
 
                 {loading && (
                     <div className="project-grid" role="status" aria-label="Loading projects">
@@ -135,7 +141,7 @@ export function Projects() {
                                         className="btn btn-text"
                                         onClick={() => {
                                             setExpanded({ filter: status, count: PAGE_SIZE });
-                                            document.getElementById("projects")?.scrollIntoView();
+                                            document.getElementById("projects-sheet")?.scrollTo({ top: 0 });
                                         }}
                                     >
                                         Show less
@@ -145,7 +151,6 @@ export function Projects() {
                         )}
                     </>
                 )}
-            </div>
-        </section>
+        </Showcase>
     );
 }
