@@ -9,7 +9,7 @@ Personal portfolio of **Valerian Kevin Casendra** ([Kylan1940](https://github.co
 - **Hero → Navbar flow:** the intro screen shows first and the navbar stays hidden until the visitor scrolls past it.
 - **About** with a live **GitHub contributions** calendar (year selector, totals, loading/error states).
 - **Experience** and **Skills** driven by `src/lib/data.ts`.
-- **Work** band with two side-by-side cards (Projects, Certificates) showing live counts. Each card expands into a full-screen view (shared element transition) with filters, search, sorting, "Show more", and loading / empty / error states. Data comes from Supabase through serverless endpoints.
+- **Work** band with two side-by-side cards (Projects, Certificates) showing live counts. Each card expands into a full-screen view (shared element transition) with filters, search, sorting, and loading / empty / error states. Data comes from Supabase through serverless endpoints.
 - **Contact form** that sends email through Resend, with validation and double-submit protection.
 - Responsive layout, keyboard-friendly navigation, `prefers-reduced-motion` support, light theme only.
 

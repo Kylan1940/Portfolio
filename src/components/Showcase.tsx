@@ -9,6 +9,9 @@ type ShowcaseProps = {
     count: number | null;
     unit: string;
     meta?: string;
+    /** Short preview chips on the card (decorative; the full list is in the sheet). */
+    preview?: string[];
+    previewMore?: number;
     tone: "green" | "yellow";
     /** Full content, shown in the full-screen view once the card is opened. */
     children: ReactNode;
@@ -19,7 +22,7 @@ type ShowcaseProps = {
  * The card and the full-screen sheet share a `view-transition-name`, so the
  * browser morphs one into the other (shared element transition).
  */
-export function Showcase({ id, title, count, unit, meta, tone, children }: ShowcaseProps) {
+export function Showcase({ id, title, count, unit, meta, preview = [], previewMore = 0, tone, children }: ShowcaseProps) {
     const [open, setOpen] = useState(false);
     // The launcher only carries a transition name while this card is animating, so the other
     // card never gets its own transition group (which would be painted on top of the sheet).
@@ -96,6 +99,7 @@ export function Showcase({ id, title, count, unit, meta, tone, children }: Showc
         <>
         <button
             ref={launcherRef}
+            id={id}
             type="button"
             className={`launcher tone-${tone}`}
             style={cardStyle}
@@ -103,6 +107,15 @@ export function Showcase({ id, title, count, unit, meta, tone, children }: Showc
             aria-expanded={open}
             onClick={openSheet}
         >
+            <span className="launcher-top">
+                <span className="launcher-eyebrow">{title}</span>
+                <span className="launcher-open">
+                    Open
+                    <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                        <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </span>
+            </span>
             <span className="launcher-main">
                 <span className="launcher-count" aria-hidden={count === null}>
                     {count ?? "–"}
@@ -112,12 +125,16 @@ export function Showcase({ id, title, count, unit, meta, tone, children }: Showc
                     {meta && <span className="launcher-meta">{meta}</span>}
                 </span>
             </span>
-            <span className="launcher-open">
-                Open
-                <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-            </span>
+            {preview.length > 0 && (
+                <span className="launcher-preview" aria-hidden="true">
+                    {preview.map((item) => (
+                        <span key={item} className="launcher-chip">
+                            {item}
+                        </span>
+                    ))}
+                    {previewMore > 0 && <span className="launcher-chip is-more">+{previewMore} more</span>}
+                </span>
+            )}
         </button>
 
             {open &&

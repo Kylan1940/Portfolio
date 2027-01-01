@@ -6,7 +6,8 @@ export const siteConfig = {
 /** Section navigation, in page order. */
 export const NAV_LINKS = [
     { label: "About", id: "about" },
-    { label: "Work", id: "work" },
+    { label: "Projects", id: "projects" },
+    { label: "Certificates", id: "certificates" },
     { label: "Experience", id: "experience" },
     { label: "Skills", id: "skills" },
     { label: "Contact", id: "contact" },
@@ -74,7 +75,7 @@ export const technicalExperience: RoleItem[] = [
 
 /** Organizational & volunteer roles, newest first. */
 export const organizations: RoleItem[] = [
-  { role: "Copywriter", detail: "Humainiora (Maira JKT48 Fanbase)", period: "2026 – Present" },
+  { role: "Copywriter", detail: "Humaniora (Maira JKT48 Fanbase)", period: "2026 – Present" },
 ];
 
 export const experience = [

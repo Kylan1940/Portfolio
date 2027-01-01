@@ -9,7 +9,6 @@ import { StateMessage } from "./SectionLabel";
 
 type FilterCategory = "All" | CertCategory;
 
-const PAGE_SIZE = 8;
 
 const ALL_FILTER_CATEGORIES: FilterCategory[] = ["All", ...CERT_CATEGORIES];
 
@@ -89,11 +88,6 @@ export function Certificates() {
 
     const certificates = useMemo(() => data ?? [], [data]);
 
-    // How many rows are shown; it resets to PAGE_SIZE whenever search, filters or sorting change.
-    const signature = `${search}|${category}|${provider}|${sortOrder}`;
-    const [expanded, setExpanded] = useState({ signature: "", count: PAGE_SIZE });
-    const limit = expanded.signature === signature ? expanded.count : PAGE_SIZE;
-
     const allProviders = useMemo(() => ["All", ...Array.from(new Set(certificates.map((c) => c.provider))).sort()], [certificates]);
 
     const categoryCounts = useMemo(() => {
@@ -127,6 +121,8 @@ export function Certificates() {
     }
 
     const providerCount = allProviders.length - 1;
+    // Providers of the most recent certificates, for the preview on the card.
+    const recentProviders = Array.from(new Set(sortCertificates(certificates, "newest").map((c) => c.provider)));
 
     return (
         <Showcase
@@ -134,6 +130,8 @@ export function Certificates() {
             title="Certificates"
             count={loading || error ? null : certificates.length}
             unit={certificates.length === 1 ? "certificate" : "certificates"}
+            preview={loading || error ? [] : recentProviders.slice(0, 3)}
+            previewMore={Math.max(0, recentProviders.length - 3)}
             meta={providerCount > 0 ? `from ${providerCount} ${providerCount === 1 ? "provider" : "providers"}` : undefined}
             tone="yellow"
         >
@@ -187,35 +185,14 @@ export function Certificates() {
                 {!loading && !error && filtered.length > 0 && (
                     <>
                         <p className="cert-count" aria-live="polite">
-                            Showing {Math.min(limit, filtered.length)} of {filtered.length}
+                            Showing {filtered.length}
                             {filtered.length !== certificates.length && ` (${certificates.length} total)`}
                         </p>
                         <ul className="cert-list">
-                            {filtered.slice(0, limit).map((c) => (
+                            {filtered.map((c) => (
                                 <CertRow key={c.id} cert={c} />
                             ))}
                         </ul>
-                        {filtered.length > PAGE_SIZE && (
-                            <div className="list-more">
-                                {limit < filtered.length && (
-                                    <button type="button" className="btn btn-ghost" onClick={() => setExpanded({ signature, count: limit + PAGE_SIZE })}>
-                                        Show more
-                                    </button>
-                                )}
-                                {limit > PAGE_SIZE && (
-                                    <button
-                                        type="button"
-                                        className="btn btn-text"
-                                        onClick={() => {
-                                            setExpanded({ signature, count: PAGE_SIZE });
-                                            document.getElementById("certificates-sheet")?.scrollTo({ top: 0 });
-                                        }}
-                                    >
-                                        Show less
-                                    </button>
-                                )}
-                            </div>
-                        )}
                     </>
                 )}
 
